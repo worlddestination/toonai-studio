@@ -4,109 +4,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ToonAI Studio - AI Cartoon Generator</title>
+<title>ToonAI Studio - Script to Cartoon Video</title>
 
 <style>
 *{box-sizing:border-box}
-
 body{
-  margin:0;
-  padding:20px;
-  background:#0b1020;
-  color:#f5f7ff;
-  font-family:Arial,sans-serif;
+  margin:0;padding:18px;background:#0b1020;
+  color:#f5f7ff;font-family:Arial,sans-serif
 }
-
 .container{max-width:950px;margin:auto}
-
 header{text-align:center;padding:25px 10px}
-header h1{font-size:34px;margin:0;color:#a99aff}
+header h1{color:#a99aff;font-size:34px;margin:0}
 header p{color:#aeb9d3}
-
 .panel{
-  background:#151e35;
-  border:1px solid #293957;
-  padding:22px;
-  border-radius:16px;
-  margin-bottom:20px;
+  background:#151e35;border:1px solid #293957;
+  padding:22px;border-radius:16px;margin-bottom:20px
 }
-
-label{
-  display:block;
-  margin:16px 0 8px;
-  color:#cbd5ef;
+label{display:block;margin:16px 0 8px;color:#cbd5ef}
+textarea,input,select{
+  width:100%;padding:14px;border-radius:9px;
+  border:1px solid #394967;background:#0c1428;
+  color:white;font-size:15px
 }
-
-input,textarea,select{
-  width:100%;
-  padding:14px;
-  border-radius:9px;
-  border:1px solid #394967;
-  background:#0c1428;
-  color:white;
-  font-size:15px;
-}
-
-textarea{min-height:110px;resize:vertical}
-
+textarea{min-height:260px;resize:vertical;line-height:1.6}
 button{
-  border:0;
-  border-radius:10px;
-  padding:15px;
-  font-size:16px;
-  font-weight:bold;
-  cursor:pointer;
+  border:0;border-radius:10px;padding:15px;
+  font-size:16px;font-weight:bold;cursor:pointer
 }
-
 .primary{
-  width:100%;
-  margin-top:20px;
-  color:white;
-  background:linear-gradient(100deg,#8065ff,#399cff);
+  width:100%;margin-top:20px;color:white;
+  background:linear-gradient(100deg,#8065ff,#399cff)
 }
-
 button:disabled{opacity:.5;cursor:not-allowed}
-
-#status{
-  margin-top:16px;
-  color:#9ed8ff;
-  line-height:1.6;
-  overflow-wrap:anywhere;
+#status{margin-top:16px;color:#9ed8ff;line-height:1.7;overflow-wrap:anywhere}
+#progress{
+  width:100%;height:12px;background:#26334d;
+  border-radius:20px;overflow:hidden;margin-top:15px
 }
-
-.preview{
-  width:100%;
-  max-height:480px;
-  object-fit:contain;
-  background:#080d19;
-  border-radius:12px;
-  margin-top:12px;
-}
-
-.small{font-size:13px;color:#98a8c6;line-height:1.6}
-
+#bar{height:100%;width:0%;background:#18b99c;transition:width .3s}
+video{width:100%;margin-top:15px;background:#080d19;border-radius:12px}
 .download{
-  display:none;
-  margin-top:15px;
-  padding:14px;
-  background:#18b99c;
-  color:#061b19;
-  text-align:center;
-  text-decoration:none;
-  border-radius:9px;
-  font-weight:bold;
+  display:none;margin-top:15px;padding:14px;
+  background:#18b99c;color:#061b19;text-align:center;
+  text-decoration:none;border-radius:9px;font-weight:bold
 }
-
-.connection{
-  padding:12px;
-  border-radius:9px;
-  background:#0c1428;
-  border:1px solid #394967;
-  color:#ffd580;
-  font-size:14px;
-  line-height:1.6;
+.small{font-size:13px;color:#98a8c6;line-height:1.6}
+.scene{
+  background:#0c1428;border:1px solid #293957;
+  border-radius:8px;padding:10px;margin-top:8px;
+  font-size:13px;color:#cbd5ef
 }
-
 </style>
 </head>
 
@@ -115,84 +62,58 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
 <header>
   <h1>🎬 ToonAI Studio</h1>
-  <p>Your Personal AI Cartoon Video Generator</p>
+  <p>Hindi Script → AI Cartoon Video</p>
 </header>
 
 <section class="panel">
-  <h2>🔌 AI Connection</h2>
-  <div id="connectionStatus" class="connection">
-    Checking backend connection...
-  </div>
-</section>
+  <h2>📝 Apni Hindi Script Likho</h2>
 
-<section class="panel">
+  <label>Complete cartoon story / script</label>
+  <textarea id="script" placeholder="Yahan apni poori Hindi cartoon script likho...
 
-  <h2>1. Upload Cartoon Character</h2>
+Example:
+Ek gaon mein Raju aur Golu naam ke do dost rehte the. Ek raat dono jungle ke paas gaye. Wahan unhe ek purana kuaan dikha..."></textarea>
 
-  <label>Select character image</label>
-  <input
-    type="file"
-    id="imageInput"
-    accept="image/png,image/jpeg,image/webp"
-  >
+  <label>Video style</label>
+  <select id="style">
+    <option value="cinematic 3D Indian cartoon animation, colorful village environment, expressive cartoon characters">3D Indian Cartoon</option>
+    <option value="high quality 3D horror comedy cartoon, spooky village atmosphere, cinematic lighting">3D Horror Cartoon</option>
+    <option value="beautiful colorful 3D animated family cartoon, expressive characters, cinematic camera">3D Comedy Cartoon</option>
+  </select>
 
-  <img
-    id="imagePreview"
-    class="preview"
-    style="display:none"
-    alt="Character preview"
-  >
-
-  <label>Describe your animation</label>
-  <textarea id="prompt">A high quality 3D animated Indian cartoon character standing in a village at night. The character blinks, moves hands naturally, slowly turns his head and looks around nervously. Smooth natural body movement, cinematic camera movement, maintain exactly the same character appearance throughout the video.</textarea>
-
-  <label>Generation steps</label>
+  <label>Wan generation steps</label>
   <select id="steps">
-    <option value="4">4 steps - Faster</option>
-    <option value="6" selected>6 steps - Recommended</option>
-    <option value="8">8 steps - More detail</option>
+    <option value="4" selected>4 - Faster</option>
+    <option value="6">6 - Better detail</option>
+    <option value="8">8 - Higher detail</option>
   </select>
 
-  <label>Video duration</label>
-  <select id="duration">
-    <option value="2">2 seconds</option>
-    <option value="3">3 seconds</option>
-    <option value="3.5" selected>3.5 seconds</option>
-  </select>
-
-  <button class="primary" id="generateBtn">
-    ✨ Generate AI Video
+  <button class="primary" id="generate">
+    🚀 Generate Cartoon Video
   </button>
 
-  <div id="status">
-    Ready. Upload a character image to begin.
-  </div>
+  <div id="status">Ready. Apni script likhkar Generate dabao.</div>
+  <div id="progress"><div id="bar"></div></div>
 
   <p class="small">
-    AI model: Wan 2.2 Image-to-Video.
-    Generation depends on Hugging Face Space availability
-    and free GPU limits.
+    Text-to-video model: Wan 2.2.
+    Each generated scene is approximately 5 seconds.
+    Maximum 60 scenes per generation.
   </p>
-
 </section>
 
 <section class="panel">
-  <h2>2. Generated AI Video</h2>
+  <h2>🎞️ Scene Generation</h2>
+  <div id="sceneList" class="small">Scenes abhi generate nahi hue.</div>
+</section>
 
-  <video
-    id="videoOutput"
-    class="preview"
-    controls
-    playsinline
-    style="display:none"
-  ></video>
+<section class="panel">
+  <h2>📽️ Final Cartoon Video</h2>
 
-  <a
-    id="downloadBtn"
-    class="download"
-    download="toonai-video.mp4"
-  >
-    ⬇ Download Video
+  <video id="video" controls playsinline style="display:none"></video>
+
+  <a id="download" class="download" download="toonai-cartoon.mp4">
+    ⬇ Download Final MP4
   </a>
 </section>
 
@@ -203,181 +124,273 @@ button:disabled{opacity:.5;cursor:not-allowed}
 import { Client } from
 "https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js";
 
-const BACKEND =
-"https://toonai-backend.kamlesh04yadav15.workers.dev";
+import { FFmpeg } from
+"https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js";
 
-const SPACE =
-"zerogpu-aoti/wan-2-2-fp8da-aoti-faster";
+import { toBlobURL } from
+"https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.1/dist/esm/index.js";
 
-const imageInput = document.getElementById("imageInput");
-const imagePreview = document.getElementById("imagePreview");
-const promptInput = document.getElementById("prompt");
-const generateBtn = document.getElementById("generateBtn");
+const SPACE = "zerogpu-aoti/wan2-2-fp8da-aoti";
+
+const scriptBox = document.getElementById("script");
+const generateBtn = document.getElementById("generate");
 const statusBox = document.getElementById("status");
-const connectionStatus = document.getElementById("connectionStatus");
-const videoOutput = document.getElementById("videoOutput");
-const downloadBtn = document.getElementById("downloadBtn");
+const progressBar = document.getElementById("bar");
+const sceneList = document.getElementById("sceneList");
+const video = document.getElementById("video");
+const download = document.getElementById("download");
 
-let selectedImage = null;
-let imagePreviewURL = null;
+let finalVideoURL = null;
 
-async function checkBackend() {
+function splitIntoScenes(text) {
+  const words = text.trim().split(/\s+/);
 
-  try {
+  const sceneCount = Math.min(
+    60,
+    Math.ceil(words.length / 10)
+  );
 
-    connectionStatus.textContent =
-      "Checking secure backend...";
+  const chunkSize = Math.ceil(words.length / sceneCount);
+  const scenes = [];
 
-    const response = await fetch(BACKEND + "/hf-check");
-
-    const data = await response.json();
-
-    if (!response.ok || !data.success) {
-      throw new Error(data.message || "Connection failed");
-    }
-
-    connectionStatus.textContent =
-      "✅ Cloudflare connected | Hugging Face verified: " +
-      data.username;
-
-  } catch (error) {
-
-    connectionStatus.textContent =
-      "⚠️ Backend connection failed: " + error.message;
-
+  for (let i = 0; i < words.length; i += chunkSize) {
+    scenes.push(words.slice(i, i + chunkSize).join(" "));
   }
 
+  return scenes;
 }
 
-imageInput.addEventListener("change", () => {
+function updateStatus(message) {
+  statusBox.textContent = message;
+}
 
-  selectedImage = imageInput.files[0] || null;
+function updateProgress(done, total) {
+  progressBar.style.width =
+    Math.round((done / total) * 100) + "%";
+}
 
-  if (imagePreviewURL) {
-    URL.revokeObjectURL(imagePreviewURL);
-    imagePreviewURL = null;
+async function downloadGeneratedFile(output) {
+  let fileUrl = "";
+
+  if (typeof output === "string") {
+    fileUrl = output;
+  } else if (output && typeof output === "object") {
+    fileUrl = output.url || output.path || "";
   }
 
-  if (!selectedImage) {
-    imagePreview.style.display = "none";
-    return;
+  if (!fileUrl) {
+    throw new Error("Wan did not return a downloadable video URL.");
   }
 
-  if (!selectedImage.type.startsWith("image/")) {
-    selectedImage = null;
-    imagePreview.style.display = "none";
-    statusBox.textContent = "Please select a valid image.";
-    return;
+  const response = await fetch(fileUrl);
+
+  if (!response.ok) {
+    throw new Error("Could not download generated scene.");
   }
 
-  imagePreviewURL = URL.createObjectURL(selectedImage);
-  imagePreview.src = imagePreviewURL;
-  imagePreview.style.display = "block";
+  return new Uint8Array(await response.arrayBuffer());
+}
 
-  statusBox.textContent =
-    "✅ Character image ready!";
+async function assembleVideo(clips) {
+  updateStatus("Loading FFmpeg. Please wait...");
 
-});
+  const ffmpeg = new FFmpeg();
+
+  ffmpeg.on("log", ({ message }) => {
+    console.log("FFmpeg:", message);
+  });
+
+  await ffmpeg.load({
+    coreURL: await toBlobURL(
+      "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd/ffmpeg-core.js",
+      "text/javascript"
+    ),
+    wasmURL: await toBlobURL(
+      "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd/ffmpeg-core.wasm",
+      "application/wasm"
+    )
+  });
+
+  const list = [];
+
+  for (let i = 0; i < clips.length; i++) {
+    const name = `scene${String(i).padStart(3,"0")}.mp4`;
+
+    await ffmpeg.writeFile(name, clips[i]);
+
+    list.push(`file '${name}'`);
+  }
+
+  await ffmpeg.writeFile(
+    "list.txt",
+    new TextEncoder().encode(list.join("\n"))
+  );
+
+  updateStatus("Joining " + clips.length + " generated scenes into MP4...");
+
+  await ffmpeg.exec([
+    "-f", "concat",
+    "-safe", "0",
+    "-i", "list.txt",
+    "-c:v", "libx264",
+    "-preset", "ultrafast",
+    "-pix_fmt", "yuv420p",
+    "-movflags", "+faststart",
+    "final.mp4"
+  ]);
+
+  const outputData = await ffmpeg.readFile("final.mp4");
+
+  const blob = new Blob(
+    [outputData],
+    { type: "video/mp4" }
+  );
+
+  return URL.createObjectURL(blob);
+}
 
 generateBtn.addEventListener("click", async () => {
 
-  if (!selectedImage) {
-    statusBox.textContent =
-      "Please upload a character image first.";
-    return;
-  }
+  const script = scriptBox.value.trim();
 
-  const prompt = promptInput.value.trim();
-
-  if (!prompt) {
-    statusBox.textContent =
-      "Please enter an animation prompt.";
+  if (script.length < 30) {
+    updateStatus("Please enter a longer Hindi script.");
     return;
   }
 
   generateBtn.disabled = true;
-  generateBtn.textContent = "⏳ Generating...";
+  generateBtn.textContent = "⏳ Generating scenes...";
 
-  videoOutput.style.display = "none";
-  downloadBtn.style.display = "none";
+  video.style.display = "none";
+  download.style.display = "none";
+  sceneList.innerHTML = "";
+  progressBar.style.width = "0%";
+
+  if (finalVideoURL) {
+    URL.revokeObjectURL(finalVideoURL);
+    finalVideoURL = null;
+  }
+
+  const scenes = splitIntoScenes(script);
+  const clips = [];
+
+  const style = document.getElementById("style").value;
+  const steps = Number(document.getElementById("steps").value);
+
+  scenes.forEach((scene, index) => {
+    const item = document.createElement("div");
+    item.className = "scene";
+    item.textContent =
+      "Scene " + (index + 1) + ": " + scene;
+    sceneList.appendChild(item);
+  });
+
+  updateStatus(
+    scenes.length + " scenes planned. Connecting to Wan 2.2..."
+  );
 
   try {
 
-    statusBox.textContent =
-      "Connecting to Wan 2.2 AI...";
-
     const client = await Client.connect(SPACE);
 
-    statusBox.textContent =
-      "Image uploaded. AI is generating your video. Please wait...";
+    for (let i = 0; i < scenes.length; i++) {
 
-    const result = await client.predict("/generate_video", {
+      const prompt =
+        style +
+        ". Original Indian cartoon scene. " +
+        "Visualize this story moment: " + scenes[i] +
+        ". Natural character movement, expressive faces, " +
+        "smooth animation, cinematic camera movement, " +
+        "detailed environment, 16:9 landscape, no subtitles, no text.";
 
-      input_image: selectedImage,
-
-      prompt: prompt,
-
-      steps: Number(
-        document.getElementById("steps").value
-      ),
-
-      negative_prompt:
-        "static image, blurry, low quality, distorted face, bad hands, extra fingers, deformed body, extra limbs, text, watermark, flickering, inconsistent character",
-
-      duration_seconds: Number(
-        document.getElementById("duration").value
-      ),
-
-      guidance_scale: 1,
-      guidance_scale_2: 1,
-      seed: 42,
-      randomize_seed: true
-
-    });
-
-    const output = result.data?.[0];
-
-    const videoUrl =
-      typeof output === "string"
-        ? output
-        : output?.url || output?.path;
-
-    if (!videoUrl) {
-      throw new Error(
-        "AI did not return a video. Please try again."
+      updateStatus(
+        "Generating scene " + (i + 1) +
+        " of " + scenes.length +
+        ". Please wait for Wan AI..."
       );
+
+      const result = await client.predict("/generate_video", {
+        prompt: prompt,
+        negative_prompt:
+          "blurry, low quality, distorted face, bad anatomy, " +
+          "extra limbs, extra fingers, subtitles, watermark, " +
+          "static image, flickering, text",
+        duration_seconds: 5,
+        guidance_scale: 1,
+        guidance_scale_2: 3,
+        steps: steps,
+        seed: 42,
+        randomize_seed: true
+      });
+
+      const output = result.data?.[0];
+
+      const clipData = await downloadGeneratedFile(output);
+
+      clips.push(clipData);
+
+      updateProgress(i + 1, scenes.length);
+
+      const sceneItem = sceneList.children[i];
+      sceneItem.textContent =
+        "✅ Scene " + (i + 1) + " generated";
+
     }
-
-    videoOutput.src = videoUrl;
-    videoOutput.style.display = "block";
-
-    downloadBtn.href = videoUrl;
-    downloadBtn.style.display = "block";
-
-    statusBox.textContent =
-      "✅ Video generated successfully!";
-
-    videoOutput.load();
 
   } catch (error) {
 
     console.error(error);
 
-    statusBox.textContent =
-      "❌ Generation failed: " +
+    updateStatus(
+      "Wan generation stopped: " +
       (error.message || "Unknown error") +
-      ". Try again when the free GPU is available.";
-
-  } finally {
-
-    generateBtn.disabled = false;
-    generateBtn.textContent = "✨ Generate AI Video";
+      ". Trying to assemble completed scenes..."
+    );
 
   }
 
-});
+  try {
 
-checkBackend();
+    if (clips.length === 0) {
+      throw new Error(
+        "No scenes were generated. Please try again later."
+      );
+    }
+
+    updateStatus(
+      clips.length + " scenes ready. Creating final MP4..."
+    );
+
+    finalVideoURL = await assembleVideo(clips);
+
+    video.src = finalVideoURL;
+    video.style.display = "block";
+
+    download.href = finalVideoURL;
+    download.style.display = "block";
+
+    const approximateDuration = clips.length * 5;
+
+    updateStatus(
+      "✅ Final video ready! " +
+      clips.length + " scenes | Approximately " +
+      approximateDuration + " seconds."
+    );
+
+  } catch (error) {
+
+    console.error(error);
+
+    updateStatus(
+      "Video assembly failed: " + error.message
+    );
+
+  }
+
+  generateBtn.disabled = false;
+  generateBtn.textContent = "🚀 Generate Cartoon Video";
+
+});
 
 </script>
 

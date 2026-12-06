@@ -2,169 +2,511 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101426">
 <title>ToonAI Studio</title>
 <style>
 :root{--bg:#0d1222;--panel:#171f35;--line:#2b3654;--text:#f4f6ff;--muted:#aeb8d2;--accent:#8b7cff;--accent2:#22d3b6}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#20294a 0,#0d1222 48%);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
-header{padding:22px 16px 12px;text-align:center}header h1{margin:0;font-size:clamp(25px,6vw,38px);letter-spacing:.3px}header h1 span{color:var(--accent2)}header p{margin:7px auto;color:var(--muted);max-width:700px;font-size:14px}
-main{width:min(1100px,100%);margin:auto;padding:12px;display:grid;grid-template-columns:340px 1fr;gap:14px}
-.panel{background:rgba(23,31,53,.94);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 12px 40px #0003}
-h2{font-size:17px;margin:0 0 12px}label{display:block;color:var(--muted);font-size:13px;margin:13px 0 6px}
-input,select,textarea{width:100%;background:#0d1428;border:1px solid #34415f;border-radius:10px;color:white;padding:12px;font:inherit;font-size:14px;outline:none}
-textarea{min-height:92px;resize:vertical}button{border:0;border-radius:11px;padding:12px 14px;font-weight:700;font-size:14px;cursor:pointer}
-.primary{background:linear-gradient(120deg,var(--accent),#5b9dff);color:white;width:100%;margin-top:14px}.secondary{background:#273452;color:#fff}.green{background:var(--accent2);color:#081b1b}.buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.buttons button{flex:1}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#20294a 0,#0d1222 48%);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
+header{text-align:center;padding:22px 16px 12px}
+header h1{margin:0;font-size:clamp(26px,5vw,38px)}
+header h1 span{color:var(--accent2)}
+header p{color:var(--muted);font-size:14px;margin:8px auto;max-width:700px}
+main{width:min(1120px,100%);margin:auto;padding:12px;display:grid;grid-template-columns:340px 1fr;gap:14px}
+.panel{background:rgba(23,31,53,.96);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 12px 40px #0003;min-width:0}
+h2{font-size:17px;margin:0 0 12px}
+label{display:block;color:var(--muted);font-size:13px;margin:13px 0 6px}
+input,select{width:100%;background:#0d1428;border:1px solid #34415f;border-radius:10px;color:white;padding:12px;font:inherit;font-size:14px}
+button{border:0;border-radius:11px;padding:13px 14px;font-weight:700;font-size:14px;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
+.primary{background:linear-gradient(120deg,var(--accent),#5b9dff);color:white;width:100%;margin-top:15px}
+.secondary{background:#273452;color:#fff}
+.green{background:var(--accent2);color:#081b1b}
+.buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.buttons button{flex:1;min-width:110px}
 .note{font-size:12px;color:var(--muted);line-height:1.55;margin-top:12px}
 .preview{width:100%;aspect-ratio:16/9;background:#080d19;border-radius:13px;border:1px solid #35415e;display:block}
 .status{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px;margin:9px 1px}
-.progress{height:7px;background:#293450;border-radius:20px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2))}
-.script{margin-top:12px;max-height:210px;overflow:auto;background:#0d1428;border:1px solid #293653;border-radius:10px;padding:12px;font-size:13px;line-height:1.7;white-space:pre-wrap;color:#dce4ff}
+.progress{height:7px;background:#293450;border-radius:20px;overflow:hidden}
+.bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.script{margin-top:12px;max-height:250px;overflow:auto;background:#0d1428;border:1px solid #293653;border-radius:10px;padding:12px;font-size:13px;line-height:1.7;white-space:pre-wrap;color:#dce4ff}
+#message{padding:10px 12px;border-radius:10px;background:#0d1428;color:#bfeee5;font-size:13px;line-height:1.5;margin-top:12px;min-height:40px}
 footer{text-align:center;color:#8490ad;font-size:11px;padding:18px}
 @media(max-width:780px){main{grid-template-columns:1fr;padding:10px}.panel{padding:14px}header{padding-top:17px}}
 </style>
 </head>
 <body>
-<header><h1>🎬 Toon<span>AI</span> Studio</h1><p>Hindi cartoon story se animated video tak — directly tumhare phone ke browser mein.</p></header>
+<header>
+  <h1>🎬 Toon<span>AI</span> Studio</h1>
+  <p>Hindi cartoon story se animated video tak — tumhare browser mein.</p>
+</header>
 <main>
-<section class="panel">
-<h2>1. Apni kahani banao</h2>
-<label>Video ka topic</label>
-<input id="topic" value="भूतिया कुएँ का राज़" maxlength="90">
-<label>Cartoon style</label>
-<select id="style"><option value="horror">3D Horror Cartoon</option><option value="comedy">3D Comedy Cartoon</option><option value="adventure">3D Adventure Cartoon</option></select>
-<label>Video duration</label>
-<select id="duration"><option value="7">6–7 minutes (recommended)</option><option value="3">3 minutes</option><option value="1">1 minute test</option></select>
-<label>Main character ka naam</label><input id="hero" value="राजू" maxlength="30">
-<label>Language</label><select id="lang"><option value="hi-IN">Hindi</option><option value="en-IN">English (India)</option></select>
-<button class="primary" id="make">✨ Generate complete story & scenes</button>
-<div class="buttons"><button class="secondary" id="voice">🔊 Narration preview</button><button class="secondary" id="stopvoice">Stop voice</button></div>
-<div class="note">Story aur scene planning automatic hai. Browser voice preview device ke available Hindi voice par depend karta hai; voice preview export video mein record nahi hoti.</div>
-</section>
-<section class="panel">
-<h2>2. Video preview & export</h2>
-<canvas id="screen" class="preview" width="1280" height="720"></canvas>
-<div class="status"><span id="sceneLabel">Abhi video ready nahi hai</span><span id="timeLabel">00:00 / 06:40</span></div>
-<div class="progress"><div class="bar" id="bar"></div></div>
-<div class="buttons">
-<button class="green" id="play">▶ Play / Render</button>
-<button class="secondary" id="pause">Ⅱ Pause</button>
-<button class="secondary" id="export">⬇ Export video</button>
-</div>
-<div class="note" id="exportNote">Export se pehle story generate karo. Browser recording WebM format mein save hogi (MP4 nahi).</div>
-<h2 style="margin-top:18px">3. Generated story</h2>
-<div class="script" id="script">Yahan tumhari Hindi story aur scene-wise narration dikhegi.</div>
-</section>
+  <section class="panel">
+    <h2>1. Apni kahani banao</h2>
+    <label for="topic">Video ka topic</label>
+    <input id="topic" value="भूतिया कुएँ का राज़" maxlength="90">
+    <label for="style">Cartoon style</label>
+    <select id="style">
+      <option value="horror">3D Horror Cartoon</option>
+      <option value="comedy">3D Comedy Cartoon</option>
+      <option value="adventure">3D Adventure Cartoon</option>
+    </select>
+    <label for="duration">Video duration</label>
+    <select id="duration">
+      <option value="400">6–7 minutes (recommended)</option>
+      <option value="180">3 minutes</option>
+      <option value="60">1 minute test</option>
+    </select>
+    <label for="hero">Main character ka naam</label>
+    <input id="hero" value="राजू" maxlength="30">
+    <label for="lang">Language</label>
+    <select id="lang"><option value="hi-IN">Hindi</option><option value="en-IN">English (India)</option></select>
+    <button class="primary" id="make" type="button">✨ Generate complete story &amp; scenes</button>
+    <div class="buttons">
+      <button class="secondary" id="voice" type="button">🔊 Narration preview</button>
+      <button class="secondary" id="stopvoice" type="button">Stop voice</button>
+    </div>
+    <div id="message" role="status" aria-live="polite">Ready. Generate button dabakar story banao.</div>
+    <div class="note">Note: Ye free browser-based cartoon animation prototype hai. Ye external AI model se asli 3D video generate nahi karta. Browser voice preview export mein record nahi hoti.</div>
+  </section>
+
+  <section class="panel">
+    <h2>2. Video preview &amp; export</h2>
+    <canvas id="screen" class="preview" width="1280" height="720"></canvas>
+    <div class="status"><span id="sceneLabel">Abhi video ready nahi hai</span><span id="timeLabel">00:00 / 06:40</span></div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="buttons">
+      <button class="green" id="play" type="button">▶ Play / Render</button>
+      <button class="secondary" id="pause" type="button">Ⅱ Pause</button>
+      <button class="secondary" id="export" type="button">⬇ Export video</button>
+    </div>
+    <div class="note" id="exportNote">Export se pehle story generate karo. Download WebM format mein hoga, MP4 nahi.</div>
+    <h2 style="margin-top:18px">3. Generated story</h2>
+    <div class="script" id="script">Yahan tumhari Hindi story aur scene-wise narration dikhegi.</div>
+  </section>
 </main>
-<footer>ToonAI Studio • Zero server cost • Your story stays in your browser</footer>
+<footer>ToonAI Studio • No API key • No server required</footer>
+
 <script>
-const $=id=>document.getElementById(id);
-const canvas=$('screen'),ctx=canvas.getContext('2d');
-let scenes=[],duration=400,started=0,elapsed=0,raf=null,playing=false,recording=false,recorder=null,chunks=[];
-const palettes={horror:['#10162c','#34294d','#a53b56'],comedy:['#58b9d8','#f8c66b','#e88d62'],adventure:['#1c6a69','#8acb8c','#e7b45e']};
-function makeScenes(){
- const topic=$('topic').value.trim()||'एक रहस्यमयी कहानी',hero=$('hero').value.trim()||'राजू',kind=$('style').value;
- duration=Number($('duration').value)*60;
- const count=Math.max(6,Math.ceil(duration/20)),names=['रहस्यमयी शुरुआत','अजीब आवाज़','पहला सुराग','पुरानी चेतावनी','अंधेरे का रास्ता','अनजाना मेहमान','खतरे का एहसास','सच्चाई की झलक','हिम्मत की परीक्षा','राज़ खुलने लगा','आखिरी सामना','चौंकाने वाला अंत'];
- const horror=[
- `${hero} को ${topic} के बारे में गाँव के बुज़ुर्ग ने चेतावनी दी।`,
- `रात होते ही दूर से एक अजीब आवाज़ सुनाई देने लगी।`,
- `${hero} ने डर के बावजूद सच जानने का फैसला किया।`,
- `रास्ते में उसे एक पुरानी निशानी मिली, जिस पर अजीब शब्द लिखे थे।`,
- `हवा तेज़ हुई और पेड़ों के बीच एक परछाईं हिलने लगी।`,
- `अचानक किसी ने पीछे से उसका नाम पुकारा।`,
- `${hero} का दिल ज़ोर से धड़क रहा था, लेकिन वह रुका नहीं।`,
- `उसे पता चला कि इस जगह का राज़ कई साल पुराना है।`,
- `एक रहस्यमयी आकृति सामने आई और रास्ता रोक लिया।`,
- `तभी ${hero} को असली कहानी का सुराग मिल गया।`,
- `उसने हिम्मत करके सच का सामना किया और रहस्य सुलझाने लगा।`,
- `सुबह हुई, लेकिन आखिरी निशानी ने एक नया सवाल छोड़ दिया।`
- ];
- const comedy=[
- `${hero} ने आज एक ऐसा काम करने की ठानी जिससे पूरा मोहल्ला हँस पड़े।`,
- `उसकी पहली कोशिश उलटी पड़ गई और सब हैरान रह गए।`,
- `दोस्त ने सलाह दी, लेकिन सलाह और भी मज़ेदार निकली।`,
- `एक छोटी सी गलती से बड़ा हंगामा मच गया।`,
- `${hero} ने चालाकी दिखाई, मगर खुद ही फँस गया।`,
- `अब सब लोग उसे देखकर हँसी रोक नहीं पा रहे थे।`,
- `उसने नई तरकीब सोची और पूरे जोश से जुट गया।`,
- `तभी एक अनपेक्षित मेहमान आ पहुँचा।`,
- `दोनों ने मिलकर समस्या सुलझाने की कोशिश की।`,
- `आखिरकार मज़ेदार सच सबके सामने आ गया।`,
- `सबने मिलकर हँसते हुए गलती ठीक कर दी।`,
- `और ${hero} ने अगली बार समझदारी से काम करने की कसम खाई।`
- ];
- const adv=[
- `${hero} को एक पुराने नक्शे में छिपे खज़ाने का संकेत मिला।`,
- `उसने सफर शुरू किया और अनजान जंगल में पहुँच गया।`,
- `रास्ते में उसे पहला कठिन इम्तिहान मिला।`,
- `नक्शे का अगला निशान पहाड़ी के पीछे छिपा था।`,
- `तेज़ हवा और बारिश ने सफर मुश्किल कर दिया।`,
- `एक नए साथी ने उसकी मदद करने का फैसला किया।`,
- `दोनों ने मिलकर मुश्किल रास्ता पार किया।`,
- `आखिर उन्हें एक गुप्त दरवाज़ा दिखाई दिया।`,
- `दरवाज़े के पीछे एक और पहेली उनका इंतज़ार कर रही थी।`,
- `${hero} ने ध्यान से संकेत पढ़ा और हल खोज लिया।`,
- `खज़ाना मिला, लेकिन उसमें सोने से भी कीमती चीज़ थी।`,
- `वह अनुभव लेकर घर लौटा और अगली यात्रा की तैयारी करने लगा।`
- ];
- const lines=kind==='horror'?horror:kind==='comedy'?comedy:adv;
- scenes=Array.from({length:count},(_,i)=>({title:names[i%names.length],text:lines[i%lines.length],index:i}));
- $('script').textContent=scenes.map((s,i)=>`SCENE ${String(i+1).padStart(2,'0')} — ${s.title}\n${s.text}`).join('\n\n');
- draw(0);$('sceneLabel').textContent=`${scenes.length} scenes ready`; $('timeLabel').textContent=`00:00 / ${fmt(duration)}`;
-}
-function fmt(s){return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(Math.floor(s%60)).padStart(2,'0')}`}
-function rr(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
-function draw(t){
- const idx=Math.min(scenes.length-1,Math.floor(t/Math.max(1,duration/scenes.length))),s=scenes[idx]||{title:'ToonAI Studio',text:'Generate your story to begin.'};
- const p=palettes[$('style').value]||palettes.horror,phase=(t%8)/8;
- let g=ctx.createLinearGradient(0,0,0,720);g.addColorStop(0,p[0]);g.addColorStop(1,p[1]);ctx.fillStyle=g;ctx.fillRect(0,0,1280,720);
- // distant hills and ground
- ctx.fillStyle=p[2];ctx.beginPath();ctx.moveTo(0,520);for(let x=0;x<=1280;x+=80)ctx.lineTo(x,460+Math.sin(x*.013+t*.15)*35);ctx.lineTo(1280,720);ctx.lineTo(0,720);ctx.fill();
- // moon / sun
- ctx.fillStyle='#fff0c2';ctx.beginPath();ctx.arc(1030,145,58,0,Math.PI*2);ctx.fill();
- for(let i=0;i<8;i++){let x=(i*183+80)%1280,y=130+(i%3)*90;ctx.fillStyle='#ffffff18';ctx.beginPath();ctx.arc(x,y,3+(i%3),0,Math.PI*2);ctx.fill()}
- // path
- ctx.fillStyle='#171c2c';ctx.beginPath();ctx.moveTo(500,720);ctx.lineTo(600,490);ctx.lineTo(730,490);ctx.lineTo(900,720);ctx.fill();
- // cartoon character with slight bob
- let bob=Math.sin(t*3)*8, cx=440+Math.sin(t*.7)*24, cy=470+bob;
- // shadow
- ctx.fillStyle='#0005';ctx.beginPath();ctx.ellipse(cx,625,100,22,0,0,Math.PI*2);ctx.fill();
- // body
- rr(cx-65,cy+40,130,145,35,'#e84e55');rr(cx-80,cy+165,65,105,20,'#263b72');rr(cx+15,cy+165,65,105,20,'#263b72');
- // head, ears, hair
- ctx.fillStyle='#f1b98e';ctx.beginPath();ctx.arc(cx,cy,76,0,Math.PI*2);ctx.fill();
- ctx.fillStyle='#201a26';ctx.beginPath();ctx.arc(cx,cy-25,78,Math.PI,Math.PI*2);ctx.fill();ctx.fillRect(cx-76,cy-30,22,48);
- // eyes and smile
- ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(cx-27,cy+4,17,22,0,0,Math.PI*2);ctx.ellipse(cx+27,cy+4,17,22,0,0,Math.PI*2);ctx.fill();
- ctx.fillStyle='#18213b';ctx.beginPath();ctx.arc(cx-25,cy+8,8,0,Math.PI*2);ctx.arc(cx+29,cy+8,8,0,Math.PI*2);ctx.fill();
- ctx.strokeStyle='#6b2632';ctx.lineWidth=5;ctx.beginPath();ctx.arc(cx,cy+27,23,.15,Math.PI-.15);ctx.stroke();
- // scene caption
- rr(48,42,1184,110,22,'#080d1dcc');
- ctx.fillStyle='#a8f5e8';ctx.font='bold 27px system-ui';ctx.fillText(`SCENE ${String(idx+1).padStart(2,'0')}  •  ${s.title}`,78,82);
- ctx.fillStyle='#fff';ctx.font='bold 32px "Noto Sans Devanagari",system-ui';wrapText(s.text,78,120,1120,42);
- rr(48,620,1184,58,14,'#080d1ddd');ctx.fillStyle='#fff';ctx.font='bold 23px system-ui';ctx.fillText('TOONAI STUDIO',75,657);
- ctx.fillStyle='#b8c5e8';ctx.font='20px system-ui';ctx.textAlign='right';ctx.fillText('Hindi Cartoon Story',1205,657);ctx.textAlign='left';
-}
-function wrapText(text,x,y,maxWidth,lineHeight){let words=text.split(' '),line='',yy=y;for(let n=0;n<words.length;n++){let test=line+words[n]+' ';if(ctx.measureText(test).width>maxWidth&&n>0){ctx.fillText(line,x,yy);line=words[n]+' ';yy+=lineHeight}else line=test}ctx.fillText(line,x,yy)}
-function tick(now){if(!playing)return;elapsed=(now-started)/1000;if(elapsed>=duration){elapsed=duration;playing=false}draw(elapsed);updateUI();if(playing)raf=requestAnimationFrame(tick)}
-function updateUI(){let idx=Math.min(scenes.length,Math.floor(elapsed/Math.max(1,duration/scenes.length))+1);$('sceneLabel').textContent=`Scene ${idx} / ${scenes.length}`;$('timeLabel').textContent=`${fmt(elapsed)} / ${fmt(duration)}`;$('bar').style.width=(elapsed/duration*100)+'%'}
-function play(){if(!scenes.length)makeScenes();if(elapsed>=duration)elapsed=0;playing=true;started=performance.now()-elapsed*1000;cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
-function pause(){playing=false;cancelAnimationFrame(raf)}
-$('make').onclick=()=>{pause();elapsed=0;makeScenes()};
-$('play').onclick=play;$('pause').onclick=pause;
-$('voice').onclick=()=>{if(!scenes.length)makeScenes();speechSynthesis.cancel();let text=scenes.map(s=>s.text).join(' ');let u=new SpeechSynthesisUtterance(text);u.lang=$('lang').value;u.rate=.9;speechSynthesis.speak(u)};
-$('stopvoice').onclick=()=>speechSynthesis.cancel();
-$('export').onclick=async()=>{
- if(!scenes.length)makeScenes();
- if(!canvas.captureStream||!window.MediaRecorder){$('exportNote').textContent='Is browser mein video recording supported nahi hai. Latest Chrome try karo.';return}
- if(recording)return;
- pause();elapsed=0;draw(0);let stream=canvas.captureStream(30);let mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(m=>MediaRecorder.isTypeSupported(m));
- try{recorder=new MediaRecorder(stream,mime?{mimeType:mime}:{});chunks=[];recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onstop=()=>{let blob=new Blob(chunks,{type:recorder.mimeType||'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ToonAI-Hindi-Cartoon.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);stream.getTracks().forEach(t=>t.stop());recording=false;$('exportNote').textContent='Video download ho gaya. File WebM format mein hai.';$('export').textContent='⬇ Export video'};
- recorder.start(1000);recording=true;$('export').textContent='Recording…';$('exportNote').textContent='Video real-time render ho raha hai. 6–7 minute video ke liye 6–7 minute wait karna hoga. Screen lock mat karna.';
- play();let timer=setInterval(()=>{if(!playing){clearInterval(timer);if(recorder&&recorder.state!=='inactive')recorder.stop()}},500);
- }catch(e){$('exportNote').textContent='Recording start nahi hui: '+e.message}
-};
-makeScenes();
+"use strict";
+
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const canvas = $("screen");
+  const ctx = canvas.getContext("2d");
+
+  let scenes = [];
+  let duration = 400;
+  let elapsed = 0;
+  let startedAt = 0;
+  let rafId = null;
+  let playing = false;
+  let recorder = null;
+  let recordingStream = null;
+  let chunks = [];
+  let exportTimer = null;
+
+  const palettes = {
+    horror: ["#10162c", "#34294d", "#a53b56"],
+    comedy: ["#58b9d8", "#f8c66b", "#e88d62"],
+    adventure: ["#1c6a69", "#8acb8c", "#e7b45e"]
+  };
+
+  const storyTemplates = {
+    horror: [
+      "{hero} को {topic} के बारे में गाँव के बुज़ुर्ग ने चेतावनी दी।",
+      "रात होते ही पुराने रास्ते से किसी के रोने की आवाज़ आने लगी।",
+      "{hero} ने डरते हुए भी सच जानने का फैसला किया।",
+      "रास्ते में उसे मिट्टी पर बने अजीब पैरों के निशान मिले।",
+      "अचानक पेड़ों के बीच एक सफेद परछाईं दिखाई दी।",
+      "किसी ने धीमी आवाज़ में {hero} का नाम पुकारा।",
+      "वह पीछे मुड़ा, लेकिन वहाँ कोई भी नहीं था।",
+      "कुएँ के पास पहुँचते ही ठंडी हवा तेज़ हो गई।",
+      "कुएँ के अंदर से नीली रोशनी चमकने लगी।",
+      "तभी एक रहस्यमयी आवाज़ ने उसे वापस जाने को कहा।",
+      "{hero} को पास पड़ा एक पुराना लॉकेट मिला।",
+      "लॉकेट पर लिखे नाम से कई साल पुराना राज़ खुलने लगा।",
+      "कुएँ के पानी में किसी का चेहरा दिखाई दिया।",
+      "डर के बावजूद {hero} ने मदद के लिए हाथ बढ़ाया।",
+      "अचानक कुएँ के आसपास की ज़मीन काँपने लगी।",
+      "एक रहस्यमयी आत्मा सामने आई और अपनी कहानी बताई।",
+      "{hero} समझ गया कि आत्मा किसी को नुकसान नहीं पहुँचाना चाहती।",
+      "उसने आत्मा की अधूरी इच्छा पूरी करने का वादा किया।",
+      "सुबह होते ही कुएँ की नीली रोशनी गायब हो गई।",
+      "गाँव वालों ने पहली बार उस पुराने कुएँ के पास दिया जलाया।",
+      "लेकिन उसी रात कुएँ से फिर एक धीमी हँसी सुनाई दी।"
+    ],
+    comedy: [
+      "{hero} ने आज गाँव में सबसे बड़ा मज़ाक करने की योजना बनाई।",
+      "उसने अपने दोस्त को नकली ख़ज़ाने का नक्शा दिखाया।",
+      "दोस्त नक्शा लेकर दौड़ा और सीधे कीचड़ में जा गिरा।",
+      "{hero} हँसने लगा, लेकिन उसका अपना जूता वहीं छूट गया।",
+      "अब दोनों जूता ढूँढने में लग गए।",
+      "एक बकरी जूता मुँह में दबाकर भागने लगी।",
+      "दोनों उसके पीछे पूरे गाँव में दौड़े।",
+      "बकरी उन्हें पुराने बरगद के पेड़ तक ले गई।",
+      "पेड़ के नीचे एक पुराना डिब्बा रखा था।",
+      "डिब्बे में ख़ज़ाना नहीं, गाँव की मिठाइयाँ थीं।",
+      "{hero} ने एक लड्डू उठाया और खुशी से नाचने लगा।",
+      "तभी गाँव का चौकीदार वहाँ आ पहुँचा।",
+      "उसने दोनों से मिठाई का हिसाब माँगा।",
+      "दोनों ने मिलकर सारी सफाई देने की कोशिश की।",
+      "चौकीदार भी उनकी बात सुनकर हँस पड़ा।",
+      "सबने मिलकर मिठाइयाँ बाँट लीं।",
+      "{hero} ने अगली बार शरारत कम करने का वादा किया।",
+      "लेकिन उसके चेहरे पर नई योजना की मुस्कान थी।",
+      "दोस्त ने उसे देखकर सिर पकड़ लिया।",
+      "गाँव में उस दिन खूब हँसी-मज़ाक हुआ।",
+      "और बकरी जूता लेकर फिर से भाग गई!"
+    ],
+    adventure: [
+      "{hero} को एक पुराने नक्शे में छिपे ख़ज़ाने का संकेत मिला।",
+      "उसने सुबह होते ही जंगल की यात्रा शुरू की।",
+      "पहला निशान एक विशाल पेड़ के नीचे छिपा था।",
+      "पेड़ के पास उसे पत्थर पर बना तीर दिखाई दिया।",
+      "तीर उसे पहाड़ी रास्ते की ओर ले गया।",
+      "रास्ते में तेज़ बारिश शुरू हो गई।",
+      "{hero} ने एक गुफा में शरण ली।",
+      "गुफा की दीवार पर नक्शे जैसा चित्र बना था।",
+      "चित्र में एक गुप्त दरवाज़े का संकेत था।",
+      "उसने पत्थरों के बीच छिपा बटन ढूँढ लिया।",
+      "दरवाज़ा धीरे-धीरे खुलने लगा।",
+      "अंदर एक चमकता हुआ कमरा दिखाई दिया।",
+      "कमरे के बीच एक पुराना संदूक रखा था।",
+      "{hero} ने सावधानी से संदूक खोला।",
+      "उसमें सोने के बजाय एक पुरानी किताब थी।",
+      "किताब में गाँव के इतिहास का रहस्य लिखा था।",
+      "{hero} समझ गया कि असली ख़ज़ाना ज्ञान है।",
+      "वह किताब लेकर गाँव लौटने लगा।",
+      "गाँव वालों ने उसका गर्मजोशी से स्वागत किया।",
+      "सबने मिलकर उस किताब को सुरक्षित रखा।",
+      "और {hero} अगली यात्रा का सपना देखने लगा।"
+    ]
+  };
+
+  function setMessage(message) {
+    $("message").textContent = message;
+  }
+
+  function formatTime(seconds) {
+    const value = Math.max(0, Math.floor(seconds));
+    return String(Math.floor(value / 60)).padStart(2, "0") + ":" +
+      String(value % 60).padStart(2, "0");
+  }
+
+  function wrapText(text, x, y, maxWidth, lineHeight) {
+    const words = text.split(/\s+/);
+    let line = "";
+    let yy = y;
+    for (const word of words) {
+      const test = line ? line + " " + word : word;
+      if (ctx.measureText(test).width > maxWidth && line) {
+        ctx.fillText(line, x, yy);
+        line = word;
+        yy += lineHeight;
+      } else {
+        line = test;
+      }
+    }
+    if (line) ctx.fillText(line, x, yy);
+  }
+
+  function roundRect(x, y, w, h, r, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, r);
+    ctx.fill();
+  }
+
+  function makeScenes() {
+    const topic = $("topic").value.trim() || "एक रहस्यमयी कहानी";
+    const hero = $("hero").value.trim() || "राजू";
+    const style = $("style").value;
+    duration = Number($("duration").value);
+    const templates = storyTemplates[style] || storyTemplates.horror;
+
+    // 21 scenes for a 6–7 minute story; shorter tests use fewer scenes.
+    const count = duration >= 350 ? 21 : duration >= 150 ? 10 : 5;
+    scenes = Array.from({ length: count }, (_, index) => {
+      const template = templates[index % templates.length];
+      return {
+        title: ["रहस्यमयी शुरुआत", "अजीब आवाज़", "पहला सुराग", "पुरानी चेतावनी",
+          "अंधेरे का रास्ता", "अनजाना मेहमान", "खतरे का एहसास", "सच्चाई की झलक",
+          "हिम्मत की परीक्षा", "राज़ खुलने लगा", "आखिरी सामना", "चौंकाने वाला अंत"][index % 12],
+        text: template.replaceAll("{hero}", hero).replaceAll("{topic}", topic),
+        index
+      };
+    });
+
+    $("script").textContent = scenes.map((scene, index) =>
+      `SCENE ${String(index + 1).padStart(2, "0")} — ${scene.title}\n${scene.text}`
+    ).join("\n\n");
+
+    elapsed = 0;
+    draw(0);
+    updateUI();
+    $("sceneLabel").textContent = `${scenes.length} scenes ready`;
+    setMessage(`Story ready! ${scenes.length} scenes ban gaye hain. Ab Play / Render dabao.`);
+  }
+
+  function draw(timeSeconds) {
+    const index = scenes.length
+      ? Math.min(scenes.length - 1, Math.floor(timeSeconds / Math.max(1, duration / scenes.length)))
+      : 0;
+    const scene = scenes[index] || { title: "ToonAI Studio", text: "Generate your story to begin." };
+    const palette = palettes[$("style").value] || palettes.horror;
+    const phase = (timeSeconds % 8) / 8;
+
+    const gradient = ctx.createLinearGradient(0, 0, 0, 720);
+    gradient.addColorStop(0, palette[0]);
+    gradient.addColorStop(1, palette[1]);
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, 1280, 720);
+
+    // Stars
+    for (let i = 0; i < 24; i++) {
+      const x = (i * 197 + 55) % 1280;
+      const y = 90 + (i % 5) * 54;
+      ctx.fillStyle = "#ffffff55";
+      ctx.beginPath();
+      ctx.arc(x, y, 2 + (i % 2), 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Hills and ground
+    ctx.fillStyle = palette[2];
+    ctx.beginPath();
+    ctx.moveTo(0, 520);
+    for (let x = 0; x <= 1280; x += 80) {
+      ctx.lineTo(x, 460 + Math.sin(x * 0.013 + timeSeconds * 0.15) * 35);
+    }
+    ctx.lineTo(1280, 720);
+    ctx.lineTo(0, 720);
+    ctx.fill();
+
+    // Moon
+    ctx.fillStyle = "#fff0c2";
+    ctx.beginPath();
+    ctx.arc(1030, 145, 58, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Winding path
+    ctx.fillStyle = "#171c2c";
+    ctx.beginPath();
+    ctx.moveTo(500, 720);
+    ctx.lineTo(600, 490);
+    ctx.lineTo(730, 490);
+    ctx.lineTo(900, 720);
+    ctx.fill();
+
+    // Simple cartoon character
+    const bob = Math.sin(timeSeconds * 3) * 8;
+    const cx = 440 + Math.sin(timeSeconds * 0.7) * 24;
+    const cy = 470 + bob;
+    ctx.fillStyle = "#0005";
+    ctx.beginPath();
+    ctx.ellipse(cx, 625, 100, 22, 0, 0, Math.PI * 2);
+    ctx.fill();
+    roundRect(cx - 65, cy + 40, 130, 145, 35, "#e84e55");
+    roundRect(cx - 80, cy + 165, 65, 105, 20, "#263b72");
+    roundRect(cx + 15, cy + 165, 65, 105, 20, "#263b72");
+    ctx.fillStyle = "#f1b98e";
+    ctx.beginPath();
+    ctx.arc(cx, cy, 76, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#201a26";
+    ctx.beginPath();
+    ctx.arc(cx, cy - 25, 78, Math.PI, Math.PI * 2);
+    ctx.fill();
+    ctx.fillRect(cx - 76, cy - 30, 22, 48);
+    ctx.fillStyle = "#fff";
+    ctx.beginPath();
+    ctx.ellipse(cx - 27, cy + 4, 17, 22, 0, 0, Math.PI * 2);
+    ctx.ellipse(cx + 27, cy + 4, 17, 22, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#18213b";
+    ctx.beginPath();
+    ctx.arc(cx - 25, cy + 8, 8, 0, Math.PI * 2);
+    ctx.arc(cx + 29, cy + 8, 8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "#6b2632";
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.arc(cx, cy + 27, 23, 0.15, Math.PI - 0.15);
+    ctx.stroke();
+
+    // Captions
+    roundRect(48, 42, 1184, 112, 22, "#080d1ddd");
+    ctx.fillStyle = "#a8f5e8";
+    ctx.font = "bold 27px system-ui";
+    ctx.fillText(`SCENE ${String(index + 1).padStart(2, "0")} • ${scene.title}`, 78, 82);
+    ctx.fillStyle = "#fff";
+    ctx.font = 'bold 32px "Noto Sans Devanagari", system-ui';
+    wrapText(scene.text, 78, 122, 1120, 42);
+    roundRect(48, 620, 1184, 58, 14, "#080d1ddd");
+    ctx.fillStyle = "#fff";
+    ctx.font = "bold 23px system-ui";
+    ctx.fillText("TOONAI STUDIO", 75, 657);
+    ctx.fillStyle = "#b8c5e8";
+    ctx.font = "20px system-ui";
+    ctx.textAlign = "right";
+    ctx.fillText("Hindi Cartoon Story", 1205, 657);
+    ctx.textAlign = "left";
+  }
+
+  function updateUI() {
+    const sceneNumber = scenes.length
+      ? Math.min(scenes.length, Math.floor(elapsed / Math.max(1, duration / scenes.length)) + 1)
+      : 0;
+    $("sceneLabel").textContent = scenes.length ? `Scene ${sceneNumber} / ${scenes.length}` : "Abhi video ready nahi hai";
+    $("timeLabel").textContent = `${formatTime(elapsed)} / ${formatTime(duration)}`;
+    $("bar").style.width = `${Math.min(100, (elapsed / duration) * 100)}%`;
+  }
+
+  function stopPlayback() {
+    playing = false;
+    if (rafId !== null) cancelAnimationFrame(rafId);
+    rafId = null;
+  }
+
+  function animationFrame(now) {
+    if (!playing) return;
+    elapsed = Math.min(duration, (now - startedAt) / 1000);
+    draw(elapsed);
+    updateUI();
+    if (elapsed >= duration) {
+      stopPlayback();
+      setMessage("Video preview complete ho gaya.");
+      return;
+    }
+    rafId = requestAnimationFrame(animationFrame);
+  }
+
+  function play() {
+    if (!scenes.length) makeScenes();
+    if (elapsed >= duration) elapsed = 0;
+    playing = true;
+    startedAt = performance.now() - elapsed * 1000;
+    if (rafId !== null) cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(animationFrame);
+    setMessage("Video preview chal raha hai.");
+  }
+
+  function pause() {
+    stopPlayback();
+    setMessage("Preview pause ho gaya.");
+  }
+
+  function narrationPreview() {
+    if (!scenes.length) makeScenes();
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+      setMessage("Is browser mein voice preview supported nahi hai.");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(scenes.map(s => s.text).join(" "));
+    utterance.lang = $("lang").value;
+    utterance.rate = 0.9;
+    window.speechSynthesis.speak(utterance);
+    setMessage("Narration preview shuru ho gaya. Ye audio exported video mein add nahi hota.");
+  }
+
+  function exportVideo() {
+    if (!scenes.length) makeScenes();
+    if (!canvas.captureStream || !window.MediaRecorder) {
+      $("exportNote").textContent = "Is browser mein video recording supported nahi hai. Latest Chrome use karo.";
+      return;
+    }
+    if (recorder && recorder.state !== "inactive") {
+      setMessage("Video recording pehle se chal rahi hai.");
+      return;
+    }
+
+    pause();
+    elapsed = 0;
+    draw(0);
+    updateUI();
+
+    recordingStream = canvas.captureStream(30);
+    const mimeType = [
+      "video/webm;codecs=vp9",
+      "video/webm;codecs=vp8",
+      "video/webm"
+    ].find(type => MediaRecorder.isTypeSupported(type));
+
+    try {
+      recorder = new MediaRecorder(recordingStream, mimeType ? { mimeType } : {});
+      chunks = [];
+      recorder.ondataavailable = event => {
+        if (event.data && event.data.size > 0) chunks.push(event.data);
+      };
+      recorder.onerror = event => {
+        $("exportNote").textContent = "Recording error: " + (event.error?.message || "Unknown error");
+        stopPlayback();
+      };
+      recorder.onstop = () => {
+        const blob = new Blob(chunks, { type: recorder.mimeType || "video/webm" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "ToonAI-Hindi-Cartoon.webm";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+        if (recordingStream) recordingStream.getTracks().forEach(track => track.stop());
+        recordingStream = null;
+        $("exportNote").textContent = "Download complete. File WebM format mein hai; narration audio included nahi hai.";
+        $("export").disabled = false;
+        $("export").textContent = "⬇ Export video";
+        setMessage("Video download ho gaya.");
+      };
+
+      $("export").disabled = true;
+      $("export").textContent = "Recording…";
+      $("exportNote").textContent = `Recording real-time hogi. ${formatTime(duration)} duration ke liye browser ko khula rakho; screen lock mat karna.`;
+      recorder.start(1000);
+      play();
+
+      exportTimer = window.setInterval(() => {
+        if (!playing && recorder && recorder.state !== "inactive") {
+          window.clearInterval(exportTimer);
+          exportTimer = null;
+          recorder.stop();
+        }
+      }, 400);
+      setMessage("Video recording shuru ho gayi. Browser tab khula rakho.");
+    } catch (error) {
+      if (recordingStream) recordingStream.getTracks().forEach(track => track.stop());
+      recordingStream = null;
+      $("export").disabled = false;
+      $("exportNote").textContent = "Recording start nahi hui: " + error.message;
+      setMessage("Export start nahi ho paya.");
+    }
+  }
+
+  $("make").addEventListener("click", () => {
+    try {
+      pause();
+      makeScenes();
+    } catch (error) {
+      console.error(error);
+      setMessage("Story generate karte waqt error: " + error.message);
+    }
+  });
+  $("play").addEventListener("click", play);
+  $("pause").addEventListener("click", pause);
+  $("voice").addEventListener("click", narrationPreview);
+  $("stopvoice").addEventListener("click", () => {
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    setMessage("Voice stop kar di gayi.");
+  });
+  $("export").addEventListener("click", exportVideo);
+
+  // Initial scene makes the preview visible on first load.
+  makeScenes();
+})();
 </script>
-</body></html>
+</body>
+</html>

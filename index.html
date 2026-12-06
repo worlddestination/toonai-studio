@@ -4,49 +4,109 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ToonAI Studio - AI Video Generator</title>
+<title>ToonAI Studio - AI Cartoon Generator</title>
 
 <style>
 *{box-sizing:border-box}
+
 body{
-  margin:0;background:#0b1020;color:#f5f7ff;
-  font-family:Arial,sans-serif;padding:20px
+  margin:0;
+  padding:20px;
+  background:#0b1020;
+  color:#f5f7ff;
+  font-family:Arial,sans-serif;
 }
+
 .container{max-width:950px;margin:auto}
+
 header{text-align:center;padding:25px 10px}
-header h1{font-size:32px;margin:0;color:#a99aff}
+header h1{font-size:34px;margin:0;color:#a99aff}
 header p{color:#aeb9d3}
+
 .panel{
-  background:#151e35;border:1px solid #293957;
-  padding:22px;border-radius:16px;margin-bottom:20px
+  background:#151e35;
+  border:1px solid #293957;
+  padding:22px;
+  border-radius:16px;
+  margin-bottom:20px;
 }
-label{display:block;margin:16px 0 8px;color:#cbd5ef}
+
+label{
+  display:block;
+  margin:16px 0 8px;
+  color:#cbd5ef;
+}
+
 input,textarea,select{
-  width:100%;padding:14px;border-radius:9px;
-  border:1px solid #394967;background:#0c1428;
-  color:white;font-size:15px
+  width:100%;
+  padding:14px;
+  border-radius:9px;
+  border:1px solid #394967;
+  background:#0c1428;
+  color:white;
+  font-size:15px;
 }
+
 textarea{min-height:110px;resize:vertical}
+
 button{
-  border:0;border-radius:10px;padding:15px;
-  font-size:16px;font-weight:bold;cursor:pointer
+  border:0;
+  border-radius:10px;
+  padding:15px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
 }
+
 .primary{
-  width:100%;margin-top:20px;color:white;
-  background:linear-gradient(100deg,#8065ff,#399cff)
+  width:100%;
+  margin-top:20px;
+  color:white;
+  background:linear-gradient(100deg,#8065ff,#399cff);
 }
+
 button:disabled{opacity:.5;cursor:not-allowed}
-#status{margin-top:16px;color:#9ed8ff;line-height:1.5}
+
+#status{
+  margin-top:16px;
+  color:#9ed8ff;
+  line-height:1.6;
+  overflow-wrap:anywhere;
+}
+
 .preview{
-  width:100%;max-height:480px;object-fit:contain;
-  background:#080d19;border-radius:12px;margin-top:12px
+  width:100%;
+  max-height:480px;
+  object-fit:contain;
+  background:#080d19;
+  border-radius:12px;
+  margin-top:12px;
 }
+
 .small{font-size:13px;color:#98a8c6;line-height:1.6}
+
 .download{
-  display:none;margin-top:15px;padding:14px;
-  background:#18b99c;color:#061b19;text-align:center;
-  text-decoration:none;border-radius:9px;font-weight:bold
+  display:none;
+  margin-top:15px;
+  padding:14px;
+  background:#18b99c;
+  color:#061b19;
+  text-align:center;
+  text-decoration:none;
+  border-radius:9px;
+  font-weight:bold;
 }
+
+.connection{
+  padding:12px;
+  border-radius:9px;
+  background:#0c1428;
+  border:1px solid #394967;
+  color:#ffd580;
+  font-size:14px;
+  line-height:1.6;
+}
+
 </style>
 </head>
 
@@ -55,19 +115,36 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
 <header>
   <h1>🎬 ToonAI Studio</h1>
-  <p>Turn your cartoon images into animated videos</p>
+  <p>Your Personal AI Cartoon Video Generator</p>
 </header>
 
 <section class="panel">
-  <h2>1. Upload your cartoon image</h2>
+  <h2>🔌 AI Connection</h2>
+  <div id="connectionStatus" class="connection">
+    Checking backend connection...
+  </div>
+</section>
 
-  <label>Select image</label>
-  <input type="file" id="imageInput" accept="image/png,image/jpeg,image/webp">
+<section class="panel">
 
-  <img id="imagePreview" class="preview" style="display:none">
+  <h2>1. Upload Cartoon Character</h2>
 
-  <label>Describe the animation</label>
-  <textarea id="prompt">A cute 3D Indian cartoon character standing in a village at night, blinking eyes, moving hands naturally, gentle body movement, cinematic camera movement, smooth animation, consistent character appearance.</textarea>
+  <label>Select character image</label>
+  <input
+    type="file"
+    id="imageInput"
+    accept="image/png,image/jpeg,image/webp"
+  >
+
+  <img
+    id="imagePreview"
+    class="preview"
+    style="display:none"
+    alt="Character preview"
+  >
+
+  <label>Describe your animation</label>
+  <textarea id="prompt">A high quality 3D animated Indian cartoon character standing in a village at night. The character blinks, moves hands naturally, slowly turns his head and looks around nervously. Smooth natural body movement, cinematic camera movement, maintain exactly the same character appearance throughout the video.</textarea>
 
   <label>Generation steps</label>
   <select id="steps">
@@ -87,44 +164,99 @@ button:disabled{opacity:.5;cursor:not-allowed}
     ✨ Generate AI Video
   </button>
 
-  <div id="status">Ready. Upload an image to begin.</div>
+  <div id="status">
+    Ready. Upload a character image to begin.
+  </div>
+
   <p class="small">
-    Powered by Wan 2.2 14B Image-to-Video on Hugging Face.
-    Generation depends on public GPU availability and limits.
+    AI model: Wan 2.2 Image-to-Video.
+    Generation depends on Hugging Face Space availability
+    and free GPU limits.
   </p>
+
 </section>
 
 <section class="panel">
-  <h2>2. Generated video</h2>
+  <h2>2. Generated AI Video</h2>
 
-  <video id="videoOutput" class="preview" controls
-         playsinline style="display:none"></video>
+  <video
+    id="videoOutput"
+    class="preview"
+    controls
+    playsinline
+    style="display:none"
+  ></video>
 
-  <a id="downloadBtn" class="download" download="toonai-video.mp4">
-    ⬇ Download MP4
+  <a
+    id="downloadBtn"
+    class="download"
+    download="toonai-video.mp4"
+  >
+    ⬇ Download Video
   </a>
 </section>
 
 </div>
 
 <script type="module">
+
 import { Client } from
 "https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js";
 
-const SPACE = "zerogpu-aoti/wan2-2-fp8da-aoti-faster";
+const BACKEND =
+"https://toonai-backend.kamlesh04yadav15.workers.dev";
+
+const SPACE =
+"zerogpu-aoti/wan-2-2-fp8da-aoti-faster";
 
 const imageInput = document.getElementById("imageInput");
 const imagePreview = document.getElementById("imagePreview");
 const promptInput = document.getElementById("prompt");
 const generateBtn = document.getElementById("generateBtn");
 const statusBox = document.getElementById("status");
+const connectionStatus = document.getElementById("connectionStatus");
 const videoOutput = document.getElementById("videoOutput");
 const downloadBtn = document.getElementById("downloadBtn");
 
 let selectedImage = null;
+let imagePreviewURL = null;
+
+async function checkBackend() {
+
+  try {
+
+    connectionStatus.textContent =
+      "Checking secure backend...";
+
+    const response = await fetch(BACKEND + "/hf-check");
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || "Connection failed");
+    }
+
+    connectionStatus.textContent =
+      "✅ Cloudflare connected | Hugging Face verified: " +
+      data.username;
+
+  } catch (error) {
+
+    connectionStatus.textContent =
+      "⚠️ Backend connection failed: " + error.message;
+
+  }
+
+}
 
 imageInput.addEventListener("change", () => {
+
   selectedImage = imageInput.files[0] || null;
+
+  if (imagePreviewURL) {
+    URL.revokeObjectURL(imagePreviewURL);
+    imagePreviewURL = null;
+  }
 
   if (!selectedImage) {
     imagePreview.style.display = "none";
@@ -133,35 +265,46 @@ imageInput.addEventListener("change", () => {
 
   if (!selectedImage.type.startsWith("image/")) {
     selectedImage = null;
+    imagePreview.style.display = "none";
     statusBox.textContent = "Please select a valid image.";
     return;
   }
 
-  imagePreview.src = URL.createObjectURL(selectedImage);
+  imagePreviewURL = URL.createObjectURL(selectedImage);
+  imagePreview.src = imagePreviewURL;
   imagePreview.style.display = "block";
-  statusBox.textContent = "Image ready. You can generate your video.";
+
+  statusBox.textContent =
+    "✅ Character image ready!";
+
 });
 
 generateBtn.addEventListener("click", async () => {
+
   if (!selectedImage) {
-    statusBox.textContent = "Please upload an image first.";
+    statusBox.textContent =
+      "Please upload a character image first.";
     return;
   }
 
   const prompt = promptInput.value.trim();
 
   if (!prompt) {
-    statusBox.textContent = "Please enter an animation prompt.";
+    statusBox.textContent =
+      "Please enter an animation prompt.";
     return;
   }
 
   generateBtn.disabled = true;
   generateBtn.textContent = "⏳ Generating...";
+
   videoOutput.style.display = "none";
   downloadBtn.style.display = "none";
 
   try {
-    statusBox.textContent = "Connecting to Wan 2.2 AI...";
+
+    statusBox.textContent =
+      "Connecting to Wan 2.2 AI...";
 
     const client = await Client.connect(SPACE);
 
@@ -169,20 +312,27 @@ generateBtn.addEventListener("click", async () => {
       "Image uploaded. AI is generating your video. Please wait...";
 
     const result = await client.predict("/generate_video", {
+
       input_image: selectedImage,
+
       prompt: prompt,
-      steps: Number(document.getElementById("steps").value),
+
+      steps: Number(
+        document.getElementById("steps").value
+      ),
 
       negative_prompt:
         "static image, blurry, low quality, distorted face, bad hands, extra fingers, deformed body, extra limbs, text, watermark, flickering, inconsistent character",
 
-      duration_seconds:
-        Number(document.getElementById("duration").value),
+      duration_seconds: Number(
+        document.getElementById("duration").value
+      ),
 
       guidance_scale: 1,
       guidance_scale_2: 1,
       seed: 42,
       randomize_seed: true
+
     });
 
     const output = result.data?.[0];
@@ -193,7 +343,9 @@ generateBtn.addEventListener("click", async () => {
         : output?.url || output?.path;
 
     if (!videoUrl) {
-      throw new Error("Video output was not returned by the AI Space.");
+      throw new Error(
+        "AI did not return a video. Please try again."
+      );
     }
 
     videoOutput.src = videoUrl;
@@ -202,21 +354,32 @@ generateBtn.addEventListener("click", async () => {
     downloadBtn.href = videoUrl;
     downloadBtn.style.display = "block";
 
-    statusBox.textContent = "✅ Video generated successfully!";
+    statusBox.textContent =
+      "✅ Video generated successfully!";
 
     videoOutput.load();
 
   } catch (error) {
+
     console.error(error);
 
     statusBox.textContent =
-      "Generation failed: " + (error.message || "Unknown error") +
-      ". Try again later if the free GPU is busy.";
+      "❌ Generation failed: " +
+      (error.message || "Unknown error") +
+      ". Try again when the free GPU is available.";
+
   } finally {
+
     generateBtn.disabled = false;
     generateBtn.textContent = "✨ Generate AI Video";
+
   }
+
 });
+
+checkBackend();
+
 </script>
+
 </body>
 </html>
